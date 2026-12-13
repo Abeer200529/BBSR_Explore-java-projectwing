@@ -1,30 +1,123 @@
 # Database — BBSR-explore
 
-This directory contains the MySQL schema, Flyway migrations, and development venue seed data. The current schema and persistence model are described in the [database schema specification](../docs/schema-specification.md).
+This directory contains the MySQL schema, Flyway versioned migrations, development venue seed data, verification queries, and database documentation for **BBSR-explore**.
 
-## Load the development venue seed
+> **Status:** Persistence layer (11 tables, Flyway `V1` migration, JPA entities, Spring Data JPA repositories) and the initial 18-venue Bhubaneswar development seed dataset are implemented.
 
-Create the local `bbsr_explore` database and apply the Flyway migration before loading the seed. From the repository root, run:
+---
+
+## Documentation
+
+- [Entity-Relationship Diagram](../docs/er-diagram.md)
+- [Database Schema Specification](../docs/schema-specification.md)
+
+---
+
+## Technology Stack
+
+| Technology | Role |
+|---|---|
+| MySQL | Primary relational database |
+| Spring Data JPA | Repository and data access layer |
+| Hibernate | ORM and database schema validation (`ddl-auto=validate`) |
+| Flyway | Versioned database migrations |
+| JUnit 5 | Automated repository testing |
+| H2 | In-memory database for application context testing |
+| Maven | Dependency management, testing, and build automation |
+
+---
+
+## Directory Structure
+
+```text
+database/
+├── migrations/
+│   └── V1__initial_schema.sql
+├── seeds/
+│   ├── 01_venues_seed.sql
+│   └── venues.json
+├── schema.sql
+├── seed.sql
+├── test_queries.sql
+└── README.md
+```
+
+| File | Purpose |
+|---|---|
+| `schema.sql` | Reference schema containing all 11 core tables, constraints, and indexes |
+| `migrations/V1__initial_schema.sql` | Initial versioned Flyway migration |
+| `seed.sql` | Seeds default `ADMIN` and `USER` roles |
+| `seeds/venues.json` | Reviewable source dataset (18 Bhubaneswar venues across 9 categories) |
+| `seeds/01_venues_seed.sql` | Idempotent MySQL seed script for categories, venues, and attributed images |
+| `test_queries.sql` | Verification queries for table structures, joins, and budget filtering |
+
+---
+
+## Prerequisites
+
+- Java 21 (LTS)
+- MySQL Server (local instance)
+- MySQL Workbench, DBeaver, or `mysql` CLI
+- Maven Wrapper (`backend/mvnw` / `backend/mvnw.cmd`)
+- Local credentials configured via environment variables or gitignored files (see `backend/.env.example`)
+
+---
+
+## Database Setup & Flyway Migrations
+
+### 1. Create the database
+
+```sql
+CREATE DATABASE IF NOT EXISTS bbsr_explore;
+```
+
+For a fresh installation, allow Flyway to create the tables on backend startup (do not manually execute `schema.sql` before the initial migration).
+
+### 2. Configure environment variables (PowerShell, inside `backend/`)
+
+```powershell
+$env:DB_URL="jdbc:mysql://localhost:3306/bbsr_explore"
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD=[System.Net.NetworkCredential]::new("", (Read-Host "MySQL password" -AsSecureString)).Password
+```
+
+Never commit actual database passwords or credentials.
+
+### 3. Start the backend
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Flyway executes pending migrations from `classpath:db/migration` (copied from `database/migrations/`), and Hibernate validates the schema (`spring.jpa.hibernate.ddl-auto=validate`).
+
+Do not modify an already-applied migration script. Future schema changes must use new versioned migrations (`V2__...sql`, `V3__...sql`).
+
+### 4. Load role and venue seed data
+
+After Flyway applies `V1__initial_schema.sql`, load the default roles (`seed.sql`) and the development venue seed (`seeds/01_venues_seed.sql`) from the repository root:
 
 **PowerShell**
 
 ```powershell
-Get-Content -Raw database/seeds/01_venues_seed.sql | mysql --user=root --password --database=bbsr_explore
+Get-Content -Raw database/seed.sql | mysql --user=root --password --default-character-set=utf8mb4 --database=bbsr_explore
+Get-Content -Raw database/seeds/01_venues_seed.sql | mysql --user=root --password --default-character-set=utf8mb4 --database=bbsr_explore
 ```
 
 **Bash**
 
 ```bash
-mysql --user=root --password --database=bbsr_explore < database/seeds/01_venues_seed.sql
+mysql --user=root --password --default-character-set=utf8mb4 --database=bbsr_explore < database/seed.sql
+mysql --user=root --password --default-character-set=utf8mb4 --database=bbsr_explore < database/seeds/01_venues_seed.sql
 ```
 
-Both commands prompt for the MySQL password. Replace `root` with your local MySQL user if needed. You can also run the SQL file in MySQL Workbench or DBeaver after selecting `bbsr_explore`.
+The venue seed is safe to run repeatedly in sequence (`INSERT IGNORE` for categories, `NOT EXISTS` matching `(category_id, place_name)` for places and `place_images`). Do not run multiple copies concurrently.
 
-The seed is safe to run repeatedly in sequence. It inserts categories only when absent and skips places and images that already exist. Because the current schema has no slug or unique place key, place matching uses `(category_id, place_name)`; do not run multiple copies of the seed concurrently.
+---
 
-## Dataset coverage
+## Venue Seed Dataset Coverage
 
-[`seeds/venues.json`](seeds/venues.json) is the reviewable source dataset. [`seeds/01_venues_seed.sql`](seeds/01_venues_seed.sql) loads fields supported by the current database schema.
+[`seeds/venues.json`](seeds/venues.json) is the reviewable source dataset; [`seeds/01_venues_seed.sql`](seeds/01_venues_seed.sql) loads fields supported by `V1__initial_schema.sql`.
 
 | Category | Venues |
 |---|---:|
@@ -39,25 +132,27 @@ The seed is safe to run repeatedly in sequence. It inserts categories only when 
 | Lesser-known local attractions | 2 |
 | **Total** | **18** |
 
-## Sources and licensing
+### Sources, Licensing & Data Limitations
 
-- **Coordinates and map links:** OpenStreetMap (© OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)). Some coordinates are candidate pins and still need confirmation against the venue feature; see each record's `verification` note before using a point for directions.
-- **Venue information:** Public sources are recorded per venue in `sources`. Odisha Tourism is used where it provides a venue profile, such as its [Lingaraj Temple page](https://odishatourism.gov.in/en/places/lingaraj-temple). Prices, hours, amenities, and accessibility that lack reliable confirmation are estimates or marked unknown.
-- **Photos:** Four venues currently have no verified venue-specific Commons image. For each included image, the Wikimedia Commons file URL, author, and license are recorded in `venues.json`; the SQL copies the attribution into `place_images.caption`. Preserve that credit when displaying the image. Image licenses are independent of the ODbL data license.
+- **Coordinates & map links:** OpenStreetMap (© OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)). Candidate pins still require confirmation against the linked OSM feature before production directions.
+- **Venue details:** Public sources are recorded per venue in `sources` (including Odisha Tourism where available). Unconfirmed opening hours are `null` / SQL `NULL` (never interpret `NULL` as open 24/7).
+- **Photos:** 14 venues include verified Wikimedia Commons images with author and license attribution persisted in `place_images.caption`; 4 venues have `null` photos where a venue-specific Commons image could not be verified. Preserve attribution when displaying images.
+- **Schema mapping:** Richer metadata (price tiers, amenity tag lists, verification notes, nullable accessibility) stays in `venues.json` because `V1` boolean columns (`FALSE`) cannot distinguish unknown from verified false.
 
-## Schema mapping and data limitations
+---
 
-The JSON records include price tiers, amenities, sources, verification notes, nullable accessibility flags, and photo attribution. The current `places` and `place_images` tables do not have columns for all of that metadata. The SQL stores only fields supported by the schema; the richer metadata remains in `venues.json` for review and future schema work. In particular, the current boolean accessibility and amenity columns cannot represent unknown, so unknown values are stored as `FALSE` in SQL and must not be interpreted as verified absence.
+## Repository Testing
 
-Unconfirmed opening hours are `null` in JSON and SQL `NULL`; they do not mean the venue is open 24/7. This is a development dataset, not an authoritative live directory. Confirm candidate coordinates, hours, prices, amenities, and accessibility before relying on them in user-facing directions or itinerary planning.
+MySQL repository integration tests live under `backend/src/test/java/com/bbsrexplore/repository/` and run under the `mysql-test` profile when `RUN_MYSQL_TESTS=true`:
 
-## Files
+```sql
+CREATE DATABASE IF NOT EXISTS bbsr_explore_test;
+```
 
-```text
-database/
-├── migrations/V1__initial_schema.sql
-├── seeds/01_venues_seed.sql
-├── seeds/venues.json
-├── schema.sql
-└── README.md
+```powershell
+$env:RUN_MYSQL_TESTS="true"
+$env:TEST_DB_URL="jdbc:mysql://localhost:3306/bbsr_explore_test"
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD=[System.Net.NetworkCredential]::new("", (Read-Host "MySQL password" -AsSecureString)).Password
+.\mvnw.cmd "-Dtest=*RepositoryTest" test
 ```
