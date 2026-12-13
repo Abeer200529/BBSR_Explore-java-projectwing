@@ -1,285 +1,63 @@
-
 # Database — BBSR-explore
 
-This directory contains MySQL schema definitions, versioned database
-migrations, seed scripts, verification queries, and database
-documentation for **BBSR-explore**.
+This directory contains the MySQL schema, Flyway migrations, and development venue seed data. The current schema and persistence model are described in the [database schema specification](../docs/schema-specification.md).
 
-> **Status: Persistence layer implemented and tested.**
-> The initial 11-table MySQL schema, role seed script, verification
-> queries, Flyway migrations, JPA entities, and Spring Data JPA
-> repositories are in place. Full Bhubaneswar venue seed data
-> is pending under Issue #8.
+## Load the development venue seed
 
----
+Create the local `bbsr_explore` database and apply the Flyway migration before loading the seed. From the repository root, run:
 
-## Documentation
+**PowerShell**
 
-- [Entity-Relationship Diagram](../docs/er-diagram.md)
-- [Database Schema Specification](../docs/schema-specification.md)
+```powershell
+Get-Content -Raw database/seeds/01_venues_seed.sql | mysql --user=root --password --database=bbsr_explore
+```
 
----
+**Bash**
 
-## Technology Stack
+```bash
+mysql --user=root --password --database=bbsr_explore < database/seeds/01_venues_seed.sql
+```
 
-| Technology | Role |
-|---|---|
-| MySQL | Primary relational database |
-| Spring Data JPA | Repository and data access layer |
-| Hibernate | ORM and database schema validation |
-| Flyway | Versioned database migrations |
-| JUnit 5 | Automated repository testing |
-| H2 | In-memory database for application context testing |
-| Maven | Dependency management, testing, and build automation |
+Both commands prompt for the MySQL password. Replace `root` with your local MySQL user if needed. You can also run the SQL file in MySQL Workbench or DBeaver after selecting `bbsr_explore`.
 
----
+The seed is safe to run repeatedly in sequence. It inserts categories only when absent and skips places and images that already exist. Because the current schema has no slug or unique place key, place matching uses `(category_id, place_name)`; do not run multiple copies of the seed concurrently.
+
+## Dataset coverage
+
+[`seeds/venues.json`](seeds/venues.json) is the reviewable source dataset. [`seeds/01_venues_seed.sql`](seeds/01_venues_seed.sql) loads fields supported by the current database schema.
+
+| Category | Venues |
+|---|---:|
+| Cafés and restaurants | 2 |
+| Street food outlets | 2 |
+| Parks and gardens | 2 |
+| Temples and heritage sites | 2 |
+| Tourist attractions | 2 |
+| Study spaces and libraries | 2 |
+| Shopping destinations | 2 |
+| Entertainment and recreational venues | 2 |
+| Lesser-known local attractions | 2 |
+| **Total** | **18** |
+
+## Sources and licensing
+
+- **Coordinates and map links:** OpenStreetMap (© OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)). Some coordinates are candidate pins and still need confirmation against the venue feature; see each record's `verification` note before using a point for directions.
+- **Venue information:** Public sources are recorded per venue in `sources`. Odisha Tourism is used where it provides a venue profile, such as its [Lingaraj Temple page](https://odishatourism.gov.in/en/places/lingaraj-temple). Prices, hours, amenities, and accessibility that lack reliable confirmation are estimates or marked unknown.
+- **Photos:** Four venues currently have no verified venue-specific Commons image. For each included image, the Wikimedia Commons file URL, author, and license are recorded in `venues.json`; the SQL copies the attribution into `place_images.caption`. Preserve that credit when displaying the image. Image licenses are independent of the ODbL data license.
+
+## Schema mapping and data limitations
+
+The JSON records include price tiers, amenities, sources, verification notes, nullable accessibility flags, and photo attribution. The current `places` and `place_images` tables do not have columns for all of that metadata. The SQL stores only fields supported by the schema; the richer metadata remains in `venues.json` for review and future schema work. In particular, the current boolean accessibility and amenity columns cannot represent unknown, so unknown values are stored as `FALSE` in SQL and must not be interpreted as verified absence.
+
+Unconfirmed opening hours are `null` in JSON and SQL `NULL`; they do not mean the venue is open 24/7. This is a development dataset, not an authoritative live directory. Confirm candidate coordinates, hours, prices, amenities, and accessibility before relying on them in user-facing directions or itinerary planning.
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `schema.sql` | Reference schema containing all 11 core tables, constraints, and indexes |
-| `seed.sql` | Seeds default ADMIN and USER roles (venue/category seed data pending Issue #8) |
-| `test_queries.sql` | Verification queries for table structures, joins, and budget filtering |
-| `migrations/V1__initial_schema.sql` | Initial versioned Flyway migration |
-| `README.md` | Database setup and testing documentation |
-
----
-
-## Data Model
-
-The database consists of 11 core entities.
-
-| Entity | Database Table | Description |
-|---|---|---|
-| User | users | Registered application users |
-| Role | roles | User access control roles |
-| Place | places | Venues, coordinates, prices, amenities, and accessibility |
-| Category | categories | Venue categories |
-| PlaceImage | place_images | Images associated with places |
-| Review | reviews | User reviews and ratings |
-| Favorite | favorites | User-saved places |
-| UserPreference | user_preferences | Category-based user preferences |
-| RecommendationInteraction | recommendation_interactions | Recommendation interaction records |
-| Itinerary | itineraries | Saved multi-stop travel plans |
-| ItineraryStop | itinerary_stops | Ordered stops within an itinerary |
-
-The schema includes primary keys, foreign keys, unique constraints,
-check constraints, indexes, and referential integrity rules.
-
----
-
-## Directory Structure
-
 ```text
 database/
-├── migrations/
-│   └── V1__initial_schema.sql
+├── migrations/V1__initial_schema.sql
+├── seeds/01_venues_seed.sql
+├── seeds/venues.json
 ├── schema.sql
-├── seed.sql
-├── test_queries.sql
 └── README.md
 ```
-
----
-
-## Prerequisites
-
-- Java 25
-- MySQL Server — A locally running instance.
-- MySQL Workbench, DBeaver, or MySQL CLI.
-- Maven Wrapper provided in the backend directory.
-- Local database credentials configured via environment variables
-  or gitignored configuration files.
-- Refer to `backend/.env.example` for configuration guidance.
-
----
-
-## Database Setup
-
-### 1. Create the database
-
-Execute the following SQL command in MySQL:
-
-```sql
-CREATE DATABASE IF NOT EXISTS bbsr_explore;
-```
-
-For a fresh installation, allow Flyway to create the tables.
-Do not manually execute `schema.sql` before the initial migration.
-
-Existing databases created manually require a reviewed Flyway
-baseline or migration strategy before enabling migrations.
-
-### 2. Configure environment variables
-
-From PowerShell, inside the backend directory:
-
-```powershell
-$env:DB_URL="jdbc:mysql://localhost:3306/bbsr_explore"
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD=[System.Net.NetworkCredential]::new("", (Read-Host "MySQL password" -AsSecureString)).Password
-```
-
-Use the appropriate credentials for your local MySQL installation.
-
-Never commit actual database passwords or sensitive credentials.
-
-### 3. Start the backend
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-Flyway automatically executes pending migrations during startup.
-
-Hibernate validates the database schema against the JPA entities.
-
-### 4. Seed default roles
-
-After the database migration completes, the existing `seed.sql`
-script can be executed against the application database to
-populate the default ADMIN and USER roles.
-
-Full venue and category seed data remains pending under Issue #8.
-
----
-
-## Flyway Configuration
-
-The backend uses the following configuration:
-
-```properties
-spring.flyway.enabled=true
-spring.flyway.locations=classpath:db/migration
-spring.jpa.hibernate.ddl-auto=validate
-```
-
-Maven copies migration scripts from `database/migrations`
-into the backend classpath.
-
-Flyway maintains migration history in the
-`flyway_schema_history` table.
-
-To verify migration execution:
-
-```sql
-USE bbsr_explore;
-
-SHOW TABLES;
-
-SELECT version, description, script, success
-FROM flyway_schema_history;
-```
-
-Additional database verification queries are available in
-`test_queries.sql`.
-
-Do not modify an already applied migration script.
-
-Future schema changes should use new versioned migrations:
-
-```text
-V2__add_new_fields.sql
-V3__update_constraints.sql
-```
-
----
-
-## Persistence Layer
-
-The backend persistence layer is located at:
-
-```text
-backend/src/main/java/com/bbsrexplore/
-├── entity/
-└── repository/
-```
-
-All 11 database entities have corresponding JPA entity classes
-and Spring Data JPA repositories.
-
-Each repository extends `JpaRepository` to provide standard
-CRUD operations.
-
----
-
-## Repository Testing
-
-Repository integration tests are located at:
-
-```text
-backend/src/test/java/com/bbsrexplore/repository/
-```
-
-The tests verify:
-
-- Create operations
-- Read operations
-- Update operations
-- Delete operations
-- Persistence against a MySQL database
-
-### 1. Create a separate test database
-
-```sql
-CREATE DATABASE IF NOT EXISTS bbsr_explore_test;
-```
-
-### 2. Configure the test environment
-
-From PowerShell, inside the backend directory:
-
-```powershell
-$env:RUN_MYSQL_TESTS="true"
-$env:TEST_DB_URL="jdbc:mysql://localhost:3306/bbsr_explore_test"
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD=[System.Net.NetworkCredential]::new("", (Read-Host "MySQL password" -AsSecureString)).Password
-```
-
-The MySQL integration tests use the `mysql-test` Spring profile.
-
-Repository tests are transactional and roll back their changes
-after execution.
-
-### 3. Run all repository tests
-
-```powershell
-.\mvnw.cmd "-Dtest=*RepositoryTest" test
-```
-
-### 4. Run the complete build and test suite
-
-```powershell
-.\mvnw.cmd clean verify
-```
-
----
-
-## Verified Test Results
-
-The following results were verified during the initial
-persistence-layer implementation for Issue #7.
-
-| Verification | Result |
-|---|---|
-| Initial migration on an empty MySQL database | Passed |
-| Flyway migration history verification | Passed |
-| Hibernate schema validation | Passed |
-| Repository CRUD tests | 11/11 Passed |
-| Spring Boot application context test | 1/1 Passed |
-| Total automated tests | 12/12 Passed |
-| Failures | 0 |
-| Errors | 0 |
-| Skipped tests | 0 |
-| Maven clean build and packaging | Passed |
-
----
-
-## Future Improvements
-
-- Verified Bhubaneswar venue seed data (Issue #8)
-- Additional repository query methods
-- Service-layer integration
-- Database performance optimization
-- Additional constraint and integration testing
