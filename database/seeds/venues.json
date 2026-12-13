@@ -1,0 +1,420 @@
+{
+  "datasetVersion": 1,
+  "city": "Bhubaneswar",
+  "country": "India",
+  "categories": [
+    "Cafés and restaurants",
+    "Street food outlets",
+    "Parks and gardens",
+    "Temples and heritage sites",
+    "Tourist attractions",
+    "Study spaces and libraries",
+    "Shopping destinations",
+    "Entertainment and recreational venues",
+    "Lesser-known local attractions"
+  ],
+  "dataNotes": [
+    "Coordinates are WGS84 and intended as venue-centre points; source links are included per record. Confirm each point against the linked OSM feature before production use.",
+    "Price tiers are broad planning bands, not guaranteed current prices. Null prices or hours mean not verified; do not render those values as zero or 24/7.",
+    "Where a Wikimedia Commons image could not be verified as depicting the exact venue, the image is null rather than an unrelated or misleading substitute.",
+    "Amenity tags are candidate features and need confirmation. Accessibility values are unknown unless explicitly documented; null means unknown, not false."
+  ],
+  "venues": [
+    {
+      "name": "BOCCA Cafe",
+      "category": "Cafés and restaurants",
+      "description": "Independent café and cultural space serving café food and hosting creative events.",
+      "address": "108/B, Janpath Road, Kharabela Nagar, Master Canteen, Bhubaneswar 751001",
+      "coordinates": { "latitude": 20.27112, "longitude": 85.84251 },
+      "priceTier": "MODERATE",
+      "priceRangeINR": { "min": 250, "max": 850, "basis": "public menu/listing range; confirm before release" },
+      "openingHours": { "monday": "10:00-22:00", "tuesday": "10:00-22:00", "wednesday": "10:00-22:00", "thursday": "10:00-22:00", "friday": "10:00-22:00", "saturday": "10:00-22:00", "sunday": "10:00-22:00" },
+      "amenities": ["seating", "wifi", "air_conditioning"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": null,
+      "sources": {
+        "placeFacts": "https://boccacafe.in/cafe.html",
+        "addressHoursAndPrice": "https://www.tripadvisor.in/Restaurant_Review-g297661-d13128273-Reviews-BOCCA_Cafe-Bhubaneswar_Khurda_District_Odisha.html",
+        "coordinates": "https://www.openstreetmap.org/search?query=BOCCA%20Cafe%2C%20Master%20Canteen%2C%20Bhubaneswar"
+      },
+      "verification": "business details sourced; coordinate and current hours require OSM/operator confirmation"
+    },
+    {
+      "name": "Dalma Restaurant",
+      "category": "Cafés and restaurants",
+      "description": "Restaurant serving Odia cuisine and regional dishes.",
+      "address": "Jayadev Vihar, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.29647, "longitude": 85.82220 },
+      "priceTier": "MODERATE",
+      "priceRangeINR": { "min": 250, "max": 1000, "basis": "indicative dining band; confirm with venue" },
+      "openingHours": null,
+      "amenities": ["seating", "restrooms"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dalma_restaurant,_Bhubaneswar.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Dalma_restaurant,_Bhubaneswar.jpg",
+        "attribution": "Photo by PreludeDigital, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFacts": "https://commons.wikimedia.org/wiki/Category:Dalma_(restaurant)",
+        "coordinates": "https://www.openstreetmap.org/search?query=Dalma%20Restaurant%2C%20Bhubaneswar"
+      },
+      "verification": "venue and image verified; address, coordinates, hours, and price band require confirmation"
+    },
+    {
+      "name": "KIIT Square Khau Gali",
+      "category": "Street food outlets",
+      "description": "Street-food vendor cluster around KIIT Square; individual stalls and operating times vary.",
+      "address": "KIIT Square, Patia, Bhubaneswar",
+      "coordinates": { "latitude": 20.35437, "longitude": 85.81958 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 30, "max": 250, "basis": "indicative street-food spend; individual vendor prices vary" },
+      "openingHours": null,
+      "amenities": ["takeaway", "street_seating"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": null,
+      "sources": {
+        "placeFacts": "https://www.openstreetmap.org/search?query=KIIT%20Square%2C%20Bhubaneswar",
+        "coordinates": "https://www.openstreetmap.org/search?query=KIIT%20Square%2C%20Bhubaneswar"
+      },
+      "verification": "area-level entry; verify active vendors and exact mapped point in person"
+    },
+    {
+      "name": "Shahid Nagar Evening Food Street",
+      "category": "Street food outlets",
+      "description": "Evening food-vendor area in Shahid Nagar; stalls are independently operated.",
+      "address": "Shahid Nagar, Bhubaneswar",
+      "coordinates": { "latitude": 20.29684, "longitude": 85.84065 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 30, "max": 250, "basis": "indicative street-food spend; individual vendor prices vary" },
+      "openingHours": null,
+      "amenities": ["takeaway", "street_seating"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": null,
+      "sources": {
+        "placeFacts": "https://www.openstreetmap.org/search?query=Shahid%20Nagar%2C%20Bhubaneswar",
+        "coordinates": "https://www.openstreetmap.org/search?query=Shahid%20Nagar%2C%20Bhubaneswar"
+      },
+      "verification": "area-level entry; verify active vendors and exact mapped point in person"
+    },
+    {
+      "name": "Ekamra Kanan Botanical Gardens",
+      "category": "Parks and gardens",
+      "description": "Botanical garden in Nayapalli with landscaped grounds and plant collections.",
+      "address": "Nayapalli, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.303958, "longitude": 85.803564 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 0, "max": 100, "basis": "entry/visitor spend band; confirm current fee" },
+      "openingHours": null,
+      "amenities": ["walking_paths", "outdoor_seating", "parking"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bronze-winged_Jacana_(19996597715).jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Bronze-winged_Jacana_(19996597715).jpg",
+        "attribution": "Photo by Mike Prince, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+        "caption": "Bronze-winged jacana photographed at Ekamra Kanan; wildlife photo, not a garden overview.",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFacts": "https://commons.wikimedia.org/wiki/Commons:Wiki_Loves_Earth_in_India/list/botanical_gardens",
+        "coordinates": "https://www.openstreetmap.org/?mlat=20.303958&mlon=85.803564#map=17/20.303958/85.803564"
+      },
+      "verification": "name and coordinates cross-checked against Commons geodata/OSM map; photo depicts wildlife at the garden; current admission, hours, and amenities need confirmation"
+    },
+    {
+      "name": "Indira Gandhi Park",
+      "category": "Parks and gardens",
+      "description": "Public park and memorial opposite the Odisha Secretariat on Sachivalaya Marg.",
+      "address": "Sachivalaya Marg, Unit 2, Bhubaneswar",
+      "coordinates": { "latitude": 20.269136, "longitude": 85.832769 },
+      "priceTier": "FREE",
+      "priceRangeINR": { "min": 0, "max": 0, "basis": "public park; verify any event-specific fee" },
+      "openingHours": null,
+      "amenities": ["walking_paths", "outdoor_seating"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Indira_Gandhi_Park.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Indira_Gandhi_Park.jpg",
+        "attribution": "Photo by Subhrasingh, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFacts": "https://commons.wikimedia.org/wiki/File:Indira_Gandhi_Park.jpg",
+        "coordinates": "https://commons.wikimedia.org/wiki/Category:Indira_Gandhi_Park,_Bhubaneswar"
+      },
+      "verification": "venue, address and photo verified; confirm exact entrance point and hours"
+    },
+    {
+      "name": "Lingaraj Temple",
+      "category": "Temples and heritage sites",
+      "description": "11th-century Shiva temple and major Kalinga architecture landmark in Old Town.",
+      "address": "Old Town, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.238333, "longitude": 85.833611 },
+      "priceTier": "FREE",
+      "priceRangeINR": { "min": 0, "max": 0, "basis": "Odisha Tourism lists no entry fee; access restrictions apply" },
+      "openingHours": { "monday": "05:00-12:30,15:30-21:00", "tuesday": "05:00-12:30,15:30-21:00", "wednesday": "05:00-12:30,15:30-21:00", "thursday": "05:00-12:30,15:30-21:00", "friday": "05:00-12:30,15:30-21:00", "saturday": "05:00-12:30,15:30-21:00", "sunday": "05:00-12:30,15:30-21:00" },
+      "amenities": ["viewing_platform", "shoe_storage"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lingaraj_Temple,_Bhubaneswar,_Odisha,_India.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Lingaraj_Temple,_Bhubaneswar,_Odisha,_India.jpg",
+        "attribution": "Photo by Kakarrote, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsHoursAndEntry": "https://odishatourism.gov.in/en/places/lingaraj-temple",
+        "coordinates": "https://www.openstreetmap.org/?mlat=20.238333&mlon=85.833611#map=18/20.238333/85.833611"
+      },
+      "verification": "venue facts, timings, entry fee and photo verified; opening is interrupted midday and temple entry rules apply"
+    },
+    {
+      "name": "Rajarani Temple",
+      "category": "Temples and heritage sites",
+      "description": "11th-century sandstone temple and Archaeological Survey of India protected monument.",
+      "address": "Tankapani Road area, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.243550, "longitude": 85.843911 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 0, "max": 50, "basis": "entry fee not verified; confirm with ASI" },
+      "openingHours": null,
+      "amenities": ["gardens", "parking"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rajarani_Temple,_Bhubaneswar.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Rajarani_Temple,_Bhubaneswar.jpg",
+        "attribution": "Photo by Reema Jalihal, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Rajarani_Temple,_Bhubaneswar.jpg",
+        "coordinates": "https://www.openstreetmap.org/?mlat=20.243550&mlon=85.843911#map=18/20.243550/85.843911"
+      },
+      "verification": "venue and photo verified; confirm precise mapped entrance, hours and ASI fee"
+    },
+    {
+      "name": "Udayagiri and Khandagiri Caves",
+      "category": "Tourist attractions",
+      "description": "Ancient rock-cut cave complexes of archaeological and Jain heritage importance.",
+      "address": "Khandagiri, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.262800, "longitude": 85.786000 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 0, "max": 50, "basis": "confirm current ASI ticket/entry rules" },
+      "openingHours": null,
+      "amenities": ["walking_paths", "parking"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Udayagiri_and_the_Khandagiri_hills_Bhubaneswar.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Udayagiri_and_the_Khandagiri_hills_Bhubaneswar.jpg",
+        "attribution": "Photo by Sailesh Patnaik, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Udayagiri_and_the_Khandagiri_hills_Bhubaneswar.jpg",
+        "coordinates": "https://commons.wikimedia.org/wiki/Category:Udayagiri_and_Khandagiri_Caves"
+      },
+      "verification": "venue, ASI identity, mapped location and photo verified; confirm hours and entry fee"
+    },
+    {
+      "name": "Dhauli Shanti Stupa",
+      "category": "Tourist attractions",
+      "description": "Peace pagoda on Dhauli Hill overlooking the Daya River plains and Ashokan edicts.",
+      "address": "Dhauli Hills, Daya River, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.183333, "longitude": 85.833333 },
+      "priceTier": "FREE",
+      "priceRangeINR": { "min": 0, "max": 0, "basis": "main stupa entry generally free; paid events may vary" },
+      "openingHours": null,
+      "amenities": ["viewpoint", "parking", "restrooms"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dhauli_Shanti_Stupa,_Bhubaneswar._Odisha.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Dhauli_Shanti_Stupa,_Bhubaneswar._Odisha.jpg",
+        "attribution": "Photo by SUDEEP PRAMANIK, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Dhauli_Shanti_Stupa,_Bhubaneswar._Odisha.jpg",
+        "coordinates": "https://commons.wikimedia.org/wiki/Dhauli"
+      },
+      "verification": "venue and photo verified; confirm hours, amenities and any event charges"
+    },
+    {
+      "name": "Harekrushna Mahatab State Library",
+      "category": "Study spaces and libraries",
+      "description": "Odisha's state library in Bhubaneswar; check reader registration and access rules before visiting.",
+      "address": "Unit 4, Sachivalaya Marg, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.275000, "longitude": 85.834000 },
+      "priceTier": "FREE",
+      "priceRangeINR": { "min": 0, "max": 0, "basis": "public reading access and registration requirements need confirmation" },
+      "openingHours": null,
+      "amenities": ["reading_room", "study_desks"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Odisha_State_Library.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Odisha_State_Library.jpg",
+        "attribution": "Photo by Subhrasingh, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Odisha_State_Library.jpg",
+        "coordinates": "https://www.openstreetmap.org/search?query=Harekrushna%20Mahatab%20State%20Library%2C%20Bhubaneswar"
+      },
+      "verification": "venue and photo verified; confirm exact pin, public access, registration, hours, and facilities"
+    },
+    {
+      "name": "Odisha State Archives Reading Room",
+      "category": "Study spaces and libraries",
+      "description": "Research and archival reading facility at the Odisha State Archives; access may require advance permission.",
+      "address": "Sachivalaya Marg, Unit 4, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.276203, "longitude": 85.834011 },
+      "priceTier": "FREE",
+      "priceRangeINR": { "min": 0, "max": 0, "basis": "reader access and reproduction fees not verified" },
+      "openingHours": null,
+      "amenities": ["reading_room", "research_collection"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Odisha_State_Archives,_Bhubaneswar.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Odisha_State_Archives,_Bhubaneswar.jpg",
+        "attribution": "Photo by Subhashish Panigrahi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Odisha_State_Archives,_Bhubaneswar.jpg",
+        "coordinates": "https://commons.wikimedia.org/wiki/Category:Odisha_State_Archives"
+      },
+      "verification": "institution, address and photo verified; confirm reading-room visitor policy, hours and exact pin"
+    },
+    {
+      "name": "Ekamra Haat",
+      "category": "Shopping destinations",
+      "description": "Craft and handloom market featuring Odisha artisan products and food stalls.",
+      "address": "Madhusudan Marg, Ekamra Vihar, Kharavela Nagar, Bhubaneswar",
+      "coordinates": { "latitude": 20.270300, "longitude": 85.841400 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 50, "max": 5000, "basis": "shopping spend varies by product" },
+      "openingHours": null,
+      "amenities": ["food_stalls", "restrooms", "parking"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ekamra_haat_Bhubaneswar_Odisha2.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Ekamra_haat_Bhubaneswar_Odisha2.jpg",
+        "attribution": "Photo by Subhashish Panigrahi, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Ekamra_haat_Bhubaneswar_Odisha2.jpg",
+        "coordinates": "https://www.openstreetmap.org/search?query=Ekamra%20Haat%2C%20Bhubaneswar"
+      },
+      "verification": "venue, address and photo verified; confirm coordinates, operating hours and amenities"
+    },
+    {
+      "name": "Esplanade One Mall",
+      "category": "Shopping destinations",
+      "description": "Shopping and dining mall in Rasulgarh, Bhubaneswar.",
+      "address": "Rasulgarh, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.285200, "longitude": 85.845800 },
+      "priceTier": "MODERATE",
+      "priceRangeINR": { "min": 0, "max": 10000, "basis": "entry is free; spend depends on shops and activities" },
+      "openingHours": null,
+      "amenities": ["parking", "restrooms", "food_court", "air_conditioning"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Esplanade_one_mall,_Rasulgarh.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Esplanade_one_mall,_Rasulgarh.jpg",
+        "attribution": "Photo by Soumendra Kumar Sahoo, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Esplanade_one_mall,_Rasulgarh.jpg",
+        "coordinates": "https://www.openstreetmap.org/search?query=Esplanade%20One%20Mall%2C%20Bhubaneswar"
+      },
+      "verification": "venue and photo identified; confirm hours, coordinate and amenities before release"
+    },
+    {
+      "name": "Pathani Samanta Planetarium",
+      "category": "Entertainment and recreational venues",
+      "description": "Public planetarium presenting astronomy shows and educational programs.",
+      "address": "Acharya Vihar, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.298412, "longitude": 85.832212 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 0, "max": 100, "basis": "show and exhibition fees require current confirmation" },
+      "openingHours": null,
+      "amenities": ["seating", "parking"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pathani_Samanta_Planetarium.JPG?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Pathani_Samanta_Planetarium.JPG",
+        "attribution": "Photo by Subhashish Panigrahi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Pathani_Samanta_Planetarium.JPG",
+        "coordinates": "https://www.openstreetmap.org/?mlat=20.298412&mlon=85.832212#map=18/20.298412/85.832212"
+      },
+      "verification": "venue, photo and camera location verified; confirm current show schedule, fees and entrance pin"
+    },
+    {
+      "name": "Cinepolis Esplanade",
+      "category": "Entertainment and recreational venues",
+      "description": "Multiplex cinema located within Esplanade One; showtimes and ticket prices change by date.",
+      "address": "Esplanade One, Rasulgarh, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.285200, "longitude": 85.845800 },
+      "priceTier": "MODERATE",
+      "priceRangeINR": { "min": 100, "max": 1000, "basis": "indicative ticket/concession spend; current show price varies" },
+      "openingHours": null,
+      "amenities": ["seating", "air_conditioning", "parking", "restrooms"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": null,
+      "sources": {
+        "placeFacts": "https://www.cinepolisindia.com/",
+        "coordinates": "https://www.openstreetmap.org/search?query=Cinepolis%20Esplanade%20Bhubaneswar"
+      },
+      "verification": "cinema and venue location require confirmation against current operator directory; no venue-specific Commons image verified"
+    },
+    {
+      "name": "Deras Dam",
+      "category": "Lesser-known local attractions",
+      "description": "Reservoir and scenic outing spot within the Chandaka forest area; access rules may vary.",
+      "address": "Chandaka Elephant Reserve, near Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.315222, "longitude": 85.688282 },
+      "priceTier": "BUDGET",
+      "priceRangeINR": { "min": 0, "max": 100, "basis": "forest/entry charges may apply; confirm before visiting" },
+      "openingHours": null,
+      "amenities": ["viewpoint", "parking"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Deras_Dam.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Deras_Dam.jpg",
+        "attribution": "Photo by Amartyabag, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFactsAndPhoto": "https://commons.wikimedia.org/wiki/File:Deras_Dam.jpg",
+        "coordinates": "https://www.openstreetmap.org/?mlat=20.315222&mlon=85.688282#map=15/20.315222/85.688282"
+      },
+      "verification": "dam identity and image verified; stored coordinate is image camera location and must be replaced with OSM dam feature centroid"
+    },
+    {
+      "name": "Shikhar Chandi Hill",
+      "category": "Lesser-known local attractions",
+      "description": "Hill and forest-fringe viewpoint in north Bhubaneswar with a hilltop shrine.",
+      "address": "Chandrasekharpur/Patia area, Bhubaneswar, Odisha",
+      "coordinates": { "latitude": 20.378000, "longitude": 85.827000 },
+      "priceTier": "FREE",
+      "priceRangeINR": { "min": 0, "max": 0, "basis": "public hill access; verify forest restrictions" },
+      "openingHours": null,
+      "amenities": ["walking_trail", "viewpoint"],
+      "accessibility": { "wheelchair_accessible": null, "step_free_entrance": null },
+      "photo": {
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_from_shikhar_chandi,bhubaneswar.jpg?width=1200",
+        "filePageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_from_shikhar_chandi,bhubaneswar.jpg",
+        "attribution": "Photo by Shubh2711, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+        "isVenueSpecific": true
+      },
+      "sources": {
+        "placeFacts": "https://commons.wikimedia.org/wiki/Commons:Wiki_Loves_Monuments_in_India/Monuments/Non-designated/temples/Odisha/Khordha_district",
+        "coordinates": "https://www.openstreetmap.org/search?query=Shikhar%20Chandi%20Hill%2C%20Bhubaneswar"
+      },
+      "verification": "place name and sunset photo confirmed; coordinates are approximate and must be checked against the OSM feature"
+    }
+  ]
+}
