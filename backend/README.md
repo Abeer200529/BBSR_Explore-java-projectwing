@@ -157,3 +157,38 @@ The test uses an H2 in-memory database so it does not require a running MySQL in
 - The development H2 profile is intended for development, not production.
 - Do not commit real database credentials or API keys.
 - Swagger/OpenAPI and feature-specific APIs are planned for future implementation.
+
+
+## Access Control (RBAC)
+
+The API uses JWT authentication with two roles, `USER` and `ADMIN`. The roles are stored in the `roles` table and seeded in `database/seed.sql`.
+
+### Route rules
+
+| Access level | Endpoints |
+|---|---|
+| Public (no login) | `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/places/**`, `GET /api/v1/categories/**`, Swagger UI and `/v3/api-docs/**` |
+| Admin only | `/api/v1/admin/**`, and `POST`, `PUT`, `PATCH` and `DELETE` on `/api/v1/places/**` and `/api/v1/categories/**` |
+| Any logged-in user | Every other endpoint (least privilege: anything not listed above requires a valid JWT) |
+
+### Error responses
+
+- `401 Unauthorized`: no token, or an invalid, expired or blacklisted token.
+- `403 Forbidden`: logged in, but the role or ownership check does not allow the action.
+
+### Method-level security
+
+Method security is enabled with `@EnableMethodSecurity`, so controllers and services can use `@PreAuthorize`, for example `@PreAuthorize("hasRole('ADMIN')")`.
+
+### Ownership checks
+
+Endpoints for user-owned resources (reviews, favorites, itineraries) should use `OwnershipChecker`:
+
+- In a service: `ownershipChecker.requireOwnerOrAdmin(resource.getUser().getUserId());`
+- On a method: `@PreAuthorize("@ownershipChecker.isOwnerOrAdmin(#ownerId)")`
+
+Users can access only their own resources. Admins can access any user's resources.
+
+### Tests
+
+`SecurityRulesTest` covers the 401 and 403 cases, public access, admin access and ownership. Run all tests with `mvn test` from the `backend` folder.
