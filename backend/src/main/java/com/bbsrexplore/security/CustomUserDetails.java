@@ -15,6 +15,7 @@ public class CustomUserDetails implements UserDetails {
     private final String fullName;
     private final String passwordHash;
     private final String roleName;
+    private final boolean enabled;
     private final Collection<? extends GrantedAuthority> authorities;
 
     public CustomUserDetails(User user) {
@@ -23,6 +24,7 @@ public class CustomUserDetails implements UserDetails {
         this.email = user.getEmail();
         this.fullName = user.getFullName();
         this.passwordHash = user.getPasswordHash();
+        this.enabled = user.isActive();
         String rawRole = (user.getRole() != null && user.getRole().getRoleName() != null)
                 ? user.getRole().getRoleName()
                 : "USER";
@@ -83,6 +85,6 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return enabled;
     }
 }
