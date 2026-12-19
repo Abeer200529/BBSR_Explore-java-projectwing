@@ -1,6 +1,7 @@
 package com.bbsrexplore.entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.ColumnDefault;
 @Entity
 @Table(name = "users")
 public class User {
@@ -28,6 +29,7 @@ public class User {
     @Column(name = "updated_at",
             insertable = false, updatable = false)
     private LocalDateTime updatedAt;
+    @ColumnDefault("true")
     @Column(name = "is_active", nullable = false)
     private boolean active = true;
     @Column(name = "deactivated_at")
