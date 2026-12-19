@@ -28,6 +28,10 @@ public class User {
     @Column(name = "updated_at",
             insertable = false, updatable = false)
     private LocalDateTime updatedAt;
+    @Column(name = "is_active", nullable = false)
+    private boolean active = true;
+    @Column(name = "deactivated_at")
+    private LocalDateTime deactivatedAt;
     // Default constructor
     public User() {
     }
@@ -73,5 +77,17 @@ public class User {
     }
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+    public boolean isActive() {
+        return active;
+    }
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+    public LocalDateTime getDeactivatedAt() {
+        return deactivatedAt;
+    }
+    public void setDeactivatedAt(LocalDateTime deactivatedAt) {
+        this.deactivatedAt = deactivatedAt;
     }
 }
