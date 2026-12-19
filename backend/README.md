@@ -192,3 +192,53 @@ Users can access only their own resources. Admins can access any user's resource
 ### Tests
 
 `SecurityRulesTest` covers the 401 and 403 cases, public access, admin access and ownership. Run all tests with `mvn test` from the `backend` folder.
+
+## User Profile and Preferences
+
+All endpoints below require a valid JWT. They always act on the logged-in user, and none of them accepts a user id, so a user can only view or change their own data.
+
+| Method and path | Description |
+|---|---|
+| `GET /api/v1/users/me` | View the profile |
+| `PUT /api/v1/users/me` | Update the profile (full name) |
+| `GET /api/v1/users/me/preferences` | View preferences and privacy settings |
+| `PUT /api/v1/users/me/preferences` | Update preferences and privacy settings |
+| `DELETE /api/v1/users/me` | Deactivate the account |
+
+### Preferences
+
+Example request body for `PUT /api/v1/users/me/preferences`:
+
+```json
+{
+  "budgetMin": 100.00,
+  "budgetMax": 800.00,
+  "maxDistanceKm": 10.5,
+  "requiresAccessibility": true,
+  "mood": "peaceful",
+  "trackRecommendationInteractions": false,
+  "categoryIds": [1, 2]
+}
+```
+
+Validation rules (invalid input returns HTTP 400):
+
+- `budgetMin` and `budgetMax` cannot be negative, and `budgetMin` cannot be greater than `budgetMax`.
+- `maxDistanceKm` must be greater than 0 and at most 100.
+- `mood` can be at most 50 characters.
+- `requiresAccessibility` and `trackRecommendationInteractions` are required.
+- `categoryIds` can contain at most 20 ids, and every id must be an existing category. If the field is left out, the saved categories are kept. An empty list clears them.
+
+`trackRecommendationInteractions` is the privacy opt-out flag for recommendation interaction tracking.
+
+### Account deactivation
+
+`DELETE /api/v1/users/me` deactivates the account instead of deleting it, so reviews, favorites and itineraries are kept. A deactivated user cannot log in, and tokens issued before deactivation are no longer accepted.
+
+### Database
+
+These features are stored by migration `V2__user_profile_settings.sql`: `is_active` and `deactivated_at` on `users`, and a new `user_profile_settings` table (one row per user). Preferred categories continue to use `user_preferences`.
+
+### Tests
+
+`ProfileServiceTest` covers the profile and preferences logic. Run all tests with `mvn test` from the `backend` folder.
