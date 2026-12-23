@@ -242,3 +242,34 @@ These features are stored by migration `V2__user_profile_settings.sql`: `is_acti
 ### Tests
 
 `ProfileServiceTest` covers the profile and preferences logic. Run all tests with `mvn test` from the `backend` folder.
+
+---
+
+## LLM Integration (Server-Side)
+
+BBSR Explore integrates **Google Gemini** (`gemini-2.5-flash` via the REST `generateContent` API) strictly on the Java backend so the API key never leaves the server.
+
+### Environment Variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `LLM_ENABLED` | `false` | Master switch for calling the external LLM API |
+| `LLM_PROVIDER` | `gemini` | Provider identifier |
+| `LLM_API_KEY` | *(empty)* | Google Gemini API key (server-side secret; never commit) |
+| `LLM_BASE_URL` | `https://generativelanguage.googleapis.com` | Base URL for Gemini REST API |
+| `LLM_MODEL` | `gemini-2.5-flash` | Model name |
+| `LLM_CONNECT_TIMEOUT_MS` | `5000` | HTTP connect timeout (ms) |
+| `LLM_READ_TIMEOUT_MS` | `15000` | HTTP request/read timeout (ms) |
+| `LLM_MAX_RETRIES` | `2` | Retries on transient errors (timeout, HTTP 429, 5xx) |
+| `LLM_RETRY_BACKOFF_MS` | `300` | Linear backoff base delay between retries (ms) |
+| `LLM_MAX_OUTPUT_TOKENS` | `512` | Per-response output token cap |
+| `LLM_DAILY_TOKEN_QUOTA` | `100000` | Daily server-side token cap across all users |
+| `LLM_RATE_LIMIT_PER_MINUTE` | `10` | Per-user/IP rate limit on `POST /api/v1/chat` |
+
+### Endpoint
+
+- `POST /api/v1/chat` (requires valid JWT)
+  - Request body: `{ "message": "Best temples to visit in Bhubaneswar?" }`
+  - Response: `{ "success": true, "message": "Chat response generated", "data": { "reply": "...", "fallback": false, "fallbackReason": null, "model": "gemini-2.5-flash" }, "timestamp": "..." }`
+  - Resilience: Timeouts, HTTP 429/quota exhaustion, missing key, disabled state, and provider outages return controlled fallback responses (`fallback: true`).
+  - Rate limit: Exceeding `LLM_RATE_LIMIT_PER_MINUTE` returns HTTP `429 Too Many Requests`.
